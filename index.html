@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mrinalini De | Fraud &amp; Risk Analyst</title>
+<meta name="description" content="Mrinalini De, Fraud and Risk Analyst. Anomaly detection, identity verification, transaction monitoring, SQL and Python.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF7;
+    --card:#FFFFFF;
+    --ink:#141414;
+    --ink2:#3A3A37;
+    --muted:#77766F;
+    --rule:#DCD9D1;
+    --red:#C23A22;
+    --hl:#FBEB96;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --cond:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(rgba(20,20,20,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(20,20,20,.035) 1px,transparent 1px),
+      linear-gradient(rgba(20,20,20,.065) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(20,20,20,.065) 1px,transparent 1px);
+    background-size:24px 24px,24px 24px,120px 120px,120px 120px;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  mark{background:linear-gradient(transparent 58%,var(--hl) 58%);color:inherit;padding:0 2px}
+
+  /* top bar */
+  header{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:20px}
+  .brand{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--red)}
+  nav{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:var(--muted);white-space:nowrap}
+  nav a:hover{color:var(--ink)}
+  nav a.res{color:var(--paper);background:var(--ink);padding:5px 10px}
+  nav a.res:hover{background:var(--red)}
+
+  /* hero */
+  .hero{padding:84px 0 56px;display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:end}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:22px}
+  h1{font-family:var(--cond);font-weight:600;font-size:clamp(42px,6.2vw,74px);line-height:1.02;letter-spacing:-.012em;margin-bottom:26px}
+  .lede{font-size:17.5px;color:var(--ink2);max-width:560px}
+  .actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:13px;text-decoration:none;padding:11px 18px;border:1px solid var(--ink);background:var(--card);transition:background .15s,color .15s;cursor:pointer}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--red);border-color:var(--red)}
+  .btn:not(.solid):hover{background:var(--hl)}
+
+  .status{border:1px solid var(--ink);background:var(--card);font-family:var(--mono);font-size:12.5px;box-shadow:6px 6px 0 rgba(20,20,20,.08)}
+  .status .head{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--ink);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  .status .head b{color:var(--red);font-weight:600}
+  .status .head b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px;animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .status .row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 14px;border-bottom:1px dashed var(--rule)}
+  .status .row:last-child{border-bottom:0}
+  .status .k{color:var(--muted);text-transform:uppercase;font-size:11px;padding-top:1px}
+
+  /* ticker */
+  .ticker{width:100vw;margin-left:calc(50% - 50vw);background:var(--ink);color:#D8D6CF;overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .ticker-track{display:flex;width:max-content;animation:scroll 70s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .tx{font-family:var(--mono);font-size:12px;padding:11px 22px;white-space:nowrap;border-right:1px solid #2E2E2C}
+  .tx .ok{color:#7FA37A}
+  .tx.flag{color:#fff;background:#2A1410}
+  .tx.flag .st{color:#FF6A4D;font-weight:600}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .ticker-note{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;margin-top:6px}
+
+  /* figures */
+  .figures{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:rgba(250,250,247,.85);margin-top:40px}
+  .fig{padding:24px 20px 22px;border-right:1px solid var(--rule)}
+  .fig:first-child{padding-left:0}
+  .fig:last-child{border-right:0}
+  .fig .n{font-family:var(--cond);font-weight:600;font-size:42px;line-height:1}
+  .fig .l{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+  /* sections */
+  section{padding:88px 0 0}
+  .sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:34px}
+  .sec-no{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.06em;text-transform:uppercase;padding-top:9px}
+  h2{font-family:var(--cond);font-weight:600;font-size:34px;line-height:1.1;margin-bottom:10px}
+  .sec-intro{color:var(--ink2);max-width:620px}
+
+  /* flags table */
+  .flags{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--rule)}
+  .flags th{font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--ink)}
+  .flags td{padding:14px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:14.5px}
+  .flags tr:last-child td{border-bottom:0}
+  .flags tbody tr:hover{background:#FFFBE6}
+  .flags .id{font-family:var(--mono);font-size:12.5px;color:var(--red);white-space:nowrap}
+  .flags .sig{font-weight:600}
+  .flags .src,.flags .act{color:var(--ink2)}
+  .flags .vol{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+
+  /* case files */
+  .tabs{display:flex;border:1px solid var(--ink);background:var(--card);margin-bottom:0}
+  .tab{flex:1;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:14px 12px;background:none;border:0;border-right:1px solid var(--ink);cursor:pointer;color:var(--muted);text-align:left}
+  .tab:last-child{border-right:0}
+  .tab b{display:block;font-family:var(--cond);font-size:17px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600;margin-top:2px}
+  .tab.active{background:var(--ink);color:#B9B7B0}
+  .tab.active b{color:var(--paper)}
+  .tab:not(.active):hover{background:var(--hl)}
+  .case-panel{border:1px solid var(--ink);border-top:0;background:var(--card);padding:34px 34px 30px}
+  .js .case-panel:not(.active){display:none}
+  .case{display:grid;grid-template-columns:180px 1fr;gap:32px}
+  .case-meta{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9}
+  .case-meta b{color:var(--ink);font-weight:500}
+  .case-body h3{font-family:var(--cond);font-weight:600;font-size:26px;line-height:1.15;margin-bottom:4px}
+  .case-body p{color:var(--ink2);max-width:660px;margin-bottom:14px}
+  .label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);display:block;margin:24px 0 8px}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);background:var(--paper);margin:6px 0 8px}
+  .step{padding:16px 16px 18px;border-right:1px solid var(--rule);position:relative}
+  .step:last-child{border-right:0}
+  .step .s{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .step .t{font-family:var(--cond);font-weight:600;font-size:18px;margin:4px 0}
+  .step .d{font-size:13.5px;color:var(--ink2);line-height:1.5}
+  .step:not(:last-child)::after{content:"\2192";position:absolute;right:-9px;top:16px;background:var(--card);font-family:var(--mono);font-size:13px;color:var(--red);padding:0 2px}
+  .results{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);margin-top:8px}
+  .results div{padding:14px 16px 0 0}
+  .results .n{font-family:var(--cond);font-weight:600;font-size:30px;line-height:1}
+  .results .l{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px}
+  .pull{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin-top:22px;font-style:italic;color:var(--ink);max-width:640px}
+
+  /* experience */
+  .entry{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:28px 0;border-top:1px solid var(--rule)}
+  .entry:last-child{border-bottom:1px solid var(--rule)}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.75}
+  .meta .date{color:var(--ink);font-weight:500}
+  .entry h3{font-family:var(--cond);font-weight:600;font-size:21px;line-height:1.2}
+  .org{font-size:14.5px;color:var(--ink2);margin:2px 0 8px}
+  .ctx{font-style:italic;color:var(--muted);font-size:14.5px;margin-bottom:12px}
+  .entry ul,.proj ul{list-style:none}
+  .entry li{position:relative;padding-left:18px;margin-bottom:7px;color:var(--ink2);font-size:15px}
+  .entry li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;background:var(--red)}
+  .entry li b,.proj li b{color:var(--ink);font-weight:600}
+  .xp{background:rgba(250,250,247,.88)}
+
+  /* projects */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .chip{font-family:var(--mono);font-size:12px;padding:7px 13px;border:1px solid var(--ink);background:var(--card);cursor:pointer;color:var(--ink)}
+  .chip .c{color:var(--muted);margin-left:4px}
+  .chip.active{background:var(--ink);color:var(--paper)}
+  .chip.active .c{color:#9C9A93}
+  .chip:not(.active):hover{background:var(--hl)}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .proj{background:var(--card);border:1px solid var(--rule);padding:22px 22px 18px;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+  .proj:hover{border-color:var(--ink);box-shadow:5px 5px 0 rgba(20,20,20,.08)}
+  .proj.hide{display:none}
+  .proj.wide{grid-column:span 2}
+  .proj .tag{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--red)}
+  .proj h3{font-family:var(--cond);font-weight:600;font-size:20px;margin:6px 0 10px;line-height:1.2}
+  .proj li{position:relative;padding-left:16px;margin-bottom:7px;color:var(--ink2);font-size:14px;line-height:1.55}
+  .proj li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--ink)}
+  .proj .stack{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:auto;padding-top:12px;border-top:1px dashed var(--rule)}
+  .proj ul{margin-bottom:12px}
+
+  /* toolkit */
+  .kit{border-top:1px solid var(--ink);background:rgba(250,250,247,.88)}
+  .kit-row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .kit-row dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+  .kit-row dd{color:var(--ink2);font-size:15.5px}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .school{border-top:2px solid var(--ink);padding-top:16px;background:rgba(250,250,247,.88)}
+  .school h3{font-family:var(--cond);font-weight:600;font-size:21px}
+  .school p{color:var(--ink2);font-size:15px}
+  .school .gpa{font-family:var(--mono);font-size:13px;color:var(--ink);margin-top:8px}
+  .creds{margin-top:28px;font-size:15px;color:var(--ink2);background:rgba(250,250,247,.88)}
+  .creds li{list-style:none;padding:10px 0;border-bottom:1px dashed var(--rule)}
+  .creds li span{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:12px}
+
+  /* resume */
+  .resume-card{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;background:var(--card);border:1px solid var(--ink);padding:28px 30px;box-shadow:6px 6px 0 rgba(20,20,20,.08)}
+  .resume-card h3{font-family:var(--cond);font-weight:600;font-size:24px;margin-bottom:4px}
+  .resume-card p{color:var(--ink2);font-size:15px}
+  .resume-card .file{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px}
+  .resume-card .actions{margin-top:0}
+
+  /* email menu */
+  .mailbox{position:relative;display:inline-block}
+  .mail-toggle{font-family:var(--mono)}
+  .contact .mail{border-top:0;border-left:0;border-right:0;cursor:pointer;color:var(--ink)}
+  .mail-menu{position:absolute;left:0;top:calc(100% + 6px);min-width:210px;background:var(--card);border:1px solid var(--ink);box-shadow:6px 6px 0 rgba(20,20,20,.08);z-index:30;display:none}
+  .mailbox.open .mail-menu{display:block}
+  .mail-menu a,.mail-menu button{display:block;width:100%;text-align:left;font-family:var(--mono);font-size:13px;padding:11px 14px;border:0;border-bottom:1px dashed var(--rule);background:none;color:var(--ink);text-decoration:none;cursor:pointer}
+  .mail-menu > :last-child{border-bottom:0}
+  .mail-menu a:hover,.mail-menu button:hover{background:var(--hl)}
+  .contact .mail-menu{top:calc(100% + 8px)}
+
+  /* contact */
+  .contact{padding:96px 0 72px}
+  .contact .q{font-family:var(--cond);font-weight:600;font-size:clamp(30px,4.4vw,48px);line-height:1.08;max-width:760px}
+  .contact .mail{display:inline-block;margin-top:24px;font-family:var(--mono);font-size:clamp(16px,2.4vw,22px);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px;background:var(--paper)}
+  .contact .mail:hover{background:var(--hl)}
+  .contact .more{margin-top:18px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .contact .more a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);margin-right:18px}
+  footer{border-top:1px solid var(--rule);padding:22px 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--paper)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  @media (prefers-reduced-motion:reduce){.ticker-track,.status .head b::before{animation:none}}
+
+  @media (max-width:900px){
+    .projects{grid-template-columns:1fr 1fr}
+    .proj.wide{grid-column:span 2}
+  }
+  @media (max-width:860px){
+    header .wrap{height:auto;flex-direction:column;align-items:flex-start;padding-top:12px;padding-bottom:10px;gap:8px}
+    nav{width:100%;gap:18px}
+    nav a.res{order:-1}
+    .hero{grid-template-columns:1fr;gap:36px;padding:48px 0 40px}
+    .figures{grid-template-columns:1fr 1fr}
+    .fig{padding:20px 14px 18px 0!important;border-right:0;border-bottom:1px solid var(--rule)}
+    .fig:nth-child(odd){border-right:1px solid var(--rule)}
+    .fig:nth-child(even){padding-left:14px!important}
+    .fig:nth-last-child(-n+2){border-bottom:0}
+    section{padding-top:64px}
+    .sec-head,.case,.entry,.kit-row{grid-template-columns:1fr;gap:10px}
+    .sec-no{padding-top:0}
+    .tabs{flex-direction:column}
+    .tab{border-right:0;border-bottom:1px solid var(--ink)}
+    .tab:last-child{border-bottom:0}
+    .case-panel{padding:24px 20px}
+    .flow{grid-template-columns:1fr}
+    .step{border-right:0;border-bottom:1px solid var(--rule)}
+    .step:last-child{border-bottom:0}
+    .step:not(:last-child)::after{content:"\2193";right:auto;left:16px;top:auto;bottom:-11px}
+    .projects,.edu{grid-template-columns:1fr}
+    .proj.wide{grid-column:auto}
+    .resume-card{grid-template-columns:1fr}
+    .flags thead{display:none}
+    .flags,.flags tbody,.flags tr,.flags td{display:block;width:100%}
+    .flags tr{padding:14px 14px 12px;border-bottom:1px solid var(--rule)}
+    .flags tr:last-child{border-bottom:0}
+    .flags td{padding:2px 0;border:0}
+    .flags .vol::before{content:"Volume: ";color:var(--muted)}
+    .flags .act{margin-top:4px}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 20px}
+    .results .n{font-size:24px}
+  }
+  @media print{header,.ticker,.ticker-note,.chips,.tabs{display:none} .js .case-panel:not(.active){display:block} body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Mrinalini De<span>.</span></a>
+    <nav>
+      <a href="#cases">Case files</a>
+      <a href="#flags">Flags</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#contact">Contact</a>
+      <a class="res" href="#resume">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Fraud &amp; Risk Analyst &middot; M.S. Information Technology, ASU</p>
+      <h1>I find the record that <mark>doesn't match.</mark></h1>
+      <p class="lede">Payments that drift from their usual pattern. A student ID swiped by someone who already graduated. A vendor delivery that never lines up with its purchase order. I catch these by comparing activity against a baseline, tracing each one back to its cause, and writing it up so the fix holds.</p>
+      <div class="actions">
+        <div class="mailbox">
+          <button class="btn solid mail-toggle" type="button" aria-haspopup="true">Email me</button>
+          <div class="mail-menu" role="menu">
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mrinalinide6@gmail.com" target="_blank" rel="noopener">Open in Gmail</a>
+            <a href="https://outlook.office.com/mail/deeplink/compose?to=mrinalinide6@gmail.com" target="_blank" rel="noopener">Open in Outlook</a>
+            <a href="mailto:mrinalinide6@gmail.com">Default mail app</a>
+            <button type="button" class="copy-mail">Copy address</button>
+          </div>
+        </div>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/mrinalini-de-8723b1221/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <aside class="status" aria-label="Profile summary">
+      <div class="head"><span>Analyst profile</span><b>Open to roles</b></div>
+      <div class="row"><span class="k">Role</span><span>Fraud &amp; Risk Analyst</span></div>
+      <div class="row"><span class="k">Focus</span><span>Fraud operations, trust &amp; safety, risk analytics</span></div>
+      <div class="row"><span class="k">Stack</span><span>SQL, Python, R, Tableau, Power BI</span></div>
+      <div class="row"><span class="k">Status</span><span>Available for full-time roles</span></div>
+      <div class="row"><span class="k">Based in</span><span>Arizona, open to relocation</span></div>
+    </aside>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker">
+      <span class="tx">TXN 40211 &middot; $8.75 &middot; card &middot; <span class="ok">CLEARED</span></span>
+      <span class="tx">SWIPE 7731 &middot; meal plan &middot; enrolled &middot; <span class="ok">CLEARED</span></span>
+      <span class="tx">TXN 40212 &middot; $12.40 &middot; card &middot; <span class="ok">CLEARED</span></span>
+      <span class="tx flag">SWIPE 7732 &middot; enrollment: graduated &middot; <span class="st">FLAGGED</span></span>
+      <span class="tx">PO 3318 &middot; 24 units &middot; delivered 24 &middot; <span class="ok">MATCHED</span></span>
+      <span class="tx">TXN 40213 &middot; $6.10 &middot; card &middot; <span class="ok">CLEARED</span></span>
+      <span class="tx flag">TXN 40214 &middot; $96.00 &middot; 6.2x daily baseline &middot; <span class="st">ESCALATED</span></span>
+      <span class="tx">LOGIN 5520 &middot; OAuth &middot; known device &middot; <span class="ok">CLEARED</span></span>
+      <span class="tx flag">PO 3319 &middot; 40 units &middot; delivered 32 &middot; <span class="st">MISMATCH</span></span>
+      <span class="tx">SWIPE 7733 &middot; meal plan &middot; enrolled &middot; <span class="ok">CLEARED</span></span>
+      <span class="tx flag">LOGIN 5521 &middot; 5 failed attempts &middot; new location &middot; <span class="st">REVIEW</span></span>
+      <span class="tx">SENSOR 0418 &middot; events within threshold &middot; <span class="ok">NORMAL</span></span>
+      <span class="tx flag">SENSOR 0419 &middot; events 3.4x threshold &middot; <span class="st">ALERT</span></span>
+      <span class="tx">TXN 40215 &middot; $9.25 &middot; card &middot; <span class="ok">CLEARED</span></span>
+    </div>
+  </div>
+  <p class="ticker-note">Illustrative feed. The kinds of signals I watch for.</p>
+
+  <div class="figures">
+    <div class="fig"><div class="n">500+</div><div class="l">payments reviewed daily against baseline</div></div>
+    <div class="fig"><div class="n">700+</div><div class="l">sensors monitored for threats</div></div>
+    <div class="fig"><div class="n">95%</div><div class="l">identity verification accuracy</div></div>
+    <div class="fig"><div class="n">80%</div><div class="l">less manual verification work</div></div>
+  </div>
+
+  <!-- CASE FILES -->
+  <section id="cases">
+    <div class="sec-head">
+      <div class="sec-no">01 / Case files</div>
+      <div>
+        <h2>Three cases, three sides of risk</h2>
+        <p class="sec-intro">Catching fraud in live operations, tuning detection on a security network, and verifying identity at scale. Pick a file.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-case="c1" role="tab">Case 01<b>Fraud operations</b></button>
+      <button class="tab" data-case="c2" role="tab">Case 02<b>Threat detection</b></button>
+      <button class="tab" data-case="c3" role="tab">Case 03<b>Identity verification</b></button>
+    </div>
+
+    <!-- CASE 1 -->
+    <div class="case-panel active" id="c1" role="tabpanel">
+      <div class="case">
+        <div class="case-meta">
+          <b>Aramark, Citrus Dining</b><br>
+          Mesa, AZ<br>
+          Aug 2024 - Aug 2025<br>
+          Operations Associate
+        </div>
+        <div class="case-body">
+          <h3>Catching eligibility fraud and payment anomalies in live campus operations</h3>
+          <span class="label">The problem</span>
+          <p>A campus dining location runs hundreds of card payments and meal-plan ID swipes a day. Eligibility changes quietly: students graduate or leave, but their IDs can keep working. Unusual payments get lost in the volume unless someone knows what normal looks like.</p>
+
+          <span class="label">How I worked it</span>
+          <div class="flow">
+            <div class="step"><div class="s">Step 1</div><div class="t">Baseline</div><div class="d">Learned what a normal day looks like across 500+ payments.</div></div>
+            <div class="step"><div class="s">Step 2</div><div class="t">Spot</div><div class="d">Watched for payments and swipes that broke the pattern.</div></div>
+            <div class="step"><div class="s">Step 3</div><div class="t">Cross-check</div><div class="d">Matched swipe records against enrollment eligibility data.</div></div>
+            <div class="step"><div class="s">Step 4</div><div class="t">Act</div><div class="d">Escalated to management, logged in Jira, tracked to resolution.</div></div>
+          </div>
+
+          <span class="label">What changed</span>
+          <div class="results">
+            <div><div class="n">500+</div><div class="l">payments reviewed daily</div></div>
+            <div><div class="n">40+</div><div class="l">vendors reconciled</div></div>
+            <div><div class="n">Every case</div><div class="l">logged in Jira to resolution</div></div>
+          </div>
+          <p style="margin-top:18px">Invalid ID use, including graduated students, got caught instead of slipping through, and payment anomalies reached management early. The same eye for mismatches carried into vendor operations, where I reconciled deliveries against purchase orders and traced recurring discrepancies to their source in coordination meetings.</p>
+          <p class="pull">A graduated student's ID still working at the register is the same shape as account sharing or a stale credential on a platform: valid on paper, used by someone it no longer belongs to.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="case-panel" id="c2" role="tabpanel">
+      <div class="case">
+        <div class="case-meta">
+          <b>Nuclear Power Corporation of India Limited</b><br>
+          India<br>
+          May 2023 - Jul 2023<br>
+          Security Data Analyst Intern
+        </div>
+        <div class="case-body">
+          <h3>Turning 700+ sensors of event noise into alerts a team can act on</h3>
+          <span class="label">The problem</span>
+          <p>A network of 700+ sensors produces far more events than anyone can review by hand. The team needed thresholds that surfaced real threats, a consistent way to classify them, and a clear path for escalation.</p>
+
+          <span class="label">How I worked it</span>
+          <div class="flow">
+            <div class="step"><div class="s">Step 1</div><div class="t">Aggregate</div><div class="d">Pulled event logs from 700+ sensors into Graylog and PRTG.</div></div>
+            <div class="step"><div class="s">Step 2</div><div class="t">Threshold</div><div class="d">Set the detection thresholds that triggered threat alerts.</div></div>
+            <div class="step"><div class="s">Step 3</div><div class="t">Classify</div><div class="d">Ran EDA to sort threats into 14 categories mapped to MITRE ATT&amp;CK.</div></div>
+            <div class="step"><div class="s">Step 4</div><div class="t">Escalate</div><div class="d">Wrote an escalation SOP for each category.</div></div>
+          </div>
+
+          <span class="label">What changed</span>
+          <div class="results">
+            <div><div class="n">700+</div><div class="l">sensors under monitoring</div></div>
+            <div><div class="n">14</div><div class="l">anomaly categories</div></div>
+            <div><div class="n">ATT&amp;CK</div><div class="l">mapped with SOPs</div></div>
+          </div>
+          <p style="margin-top:18px">I closed out with a fit-gap analysis of detection coverage and presented prioritized fixes for monitoring blind spots to leadership.</p>
+          <p class="pull">Fraud rules and detection thresholds have the same job: catch the real signal without burying the team in false alarms.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3 -->
+    <div class="case-panel" id="c3" role="tabpanel">
+      <div class="case">
+        <div class="case-meta">
+          <b>FCRIT, Mumbai</b><br>
+          Oct 2023 - Apr 2024<br>
+          Data Analyst<br>
+          Published in IJACEN
+        </div>
+        <div class="case-body">
+          <h3>Identity verification at 1,000+ check-ins a day</h3>
+          <span class="label">The problem</span>
+          <p>Manual attendance for 1,000+ students was slow, error-prone, and left no record anyone could audit. The goal was a system that confirmed the person at the camera matched the person on the roster, and kept a trail for every decision.</p>
+
+          <span class="label">How it works</span>
+          <div class="flow">
+            <div class="step"><div class="s">Step 1</div><div class="t">Capture</div><div class="d">Camera frame taken at check-in.</div></div>
+            <div class="step"><div class="s">Step 2</div><div class="t">Detect</div><div class="d">MTCNN locates and aligns the face.</div></div>
+            <div class="step"><div class="s">Step 3</div><div class="t">Verify</div><div class="d">TensorFlow model matches against the roster, with validation checks for real-world conditions.</div></div>
+            <div class="step"><div class="s">Step 4</div><div class="t">Log</div><div class="d">Every decision written to a SQL audit log.</div></div>
+          </div>
+
+          <span class="label">What changed</span>
+          <div class="results">
+            <div><div class="n">95%</div><div class="l">match accuracy</div></div>
+            <div><div class="n">80%</div><div class="l">less manual effort</div></div>
+            <div><div class="n">1,000+</div><div class="l">check-ins per day</div></div>
+          </div>
+          <p style="margin-top:18px">The system went through user-testing and feedback rounds before rollout and was adopted institution-wide. I co-authored a peer-reviewed paper on it in IJACEN, and it won the Best Presentation Award and Runner-Up in Project Implementation at an inter-collegiate tech fest hosted at FCRIT, with participants from colleges across the Mumbai and Navi Mumbai region.</p>
+          <p class="pull">Verifying a student at a camera and verifying a customer at a login are the same problem: confirm the person, handle the edge cases, and keep the audit trail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLAGS -->
+  <section id="flags">
+    <div class="sec-head">
+      <div class="sec-no">02 / Flags</div>
+      <div>
+        <h2>Flags I've raised</h2>
+        <p class="sec-intro">A sample of the anomalies I've caught in operations and systems work. Each one started as a record that didn't line up with what normal looks like.</p>
+      </div>
+    </div>
+    <table class="flags">
+      <thead>
+        <tr><th>Ref</th><th>Signal</th><th>Where</th><th>Volume</th><th>What I did</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="id">FLG-01</td><td class="sig">Payment outside its normal pattern</td><td class="src">Campus dining payments, Aramark</td><td class="vol">500+ / day</td><td class="act">Compared against baseline and escalated early</td></tr>
+        <tr><td class="id">FLG-02</td><td class="sig">Student ID used by an ineligible holder, including graduates</td><td class="src">Swipe records vs. enrollment eligibility data</td><td class="vol">Daily</td><td class="act">Cross-checked, caught, and logged</td></tr>
+        <tr><td class="id">FLG-03</td><td class="sig">Delivery that doesn't match its purchase order</td><td class="src">Vendor reconciliation, 40+ vendors</td><td class="vol">Recurring</td><td class="act">Traced the pattern to its root cause</td></tr>
+        <tr><td class="id">FLG-04</td><td class="sig">Event volume above detection threshold</td><td class="src">Graylog and PRTG, Nuclear Power Corporation of India Limited</td><td class="vol">700+ sensors</td><td class="act">Classified into 14 MITRE ATT&amp;CK categories with escalation SOPs</td></tr>
+        <tr><td class="id">FLG-05</td><td class="sig">Face match that fails real-world checks</td><td class="src">Identity verification pipeline, FCRIT</td><td class="vol">1,000+ / day</td><td class="act">Rejected and written to a SQL audit log</td></tr>
+        <tr><td class="id">FLG-06</td><td class="sig">Duplicates, nulls, and outliers in customer data</td><td class="src">Customer records, Zeta Holdings</td><td class="vol">100K+ rows</td><td class="act">Built a SQL data quality framework to catch them automatically</td></tr>
+        <tr><td class="id">FLG-07</td><td class="sig">Failed and suspicious sign-in paths</td><td class="src">Google OAuth login, Get Hire Technologies</td><td class="vol">8 requirements</td><td class="act">Specified handling and acceptance criteria before build</td></tr>
+        <tr><td class="id">FLG-08</td><td class="sig">Patient vitals crossing a risk threshold</td><td class="src">Remote patient monitoring database</td><td class="vol">Real time</td><td class="act">Triggered alerts with a full audit log</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head">
+      <div class="sec-no">03 / Projects</div>
+      <div>
+        <h2>Everything I've built</h2>
+        <p class="sec-intro">Academic and personal projects across access controls, analytics, cloud, and machine learning. Filter by area.</p>
+      </div>
+    </div>
+
+    <div class="chips" id="chips">
+      <button class="chip active" data-f="all">All<span class="c"></span></button>
+      <button class="chip" data-f="risk">Risk &amp; controls<span class="c"></span></button>
+      <button class="chip" data-f="analytics">Analytics<span class="c"></span></button>
+      <button class="chip" data-f="cloud">Cloud &amp; ML<span class="c"></span></button>
+      <button class="chip" data-f="web">Web &amp; systems<span class="c"></span></button>
+    </div>
+
+    <div class="projects" id="projectGrid">
+
+      <article class="proj wide" data-cat="analytics">
+        <span class="tag">Behavioral analytics &middot; FCRIT &middot; Jan - Apr 2023</span>
+        <h3>Customer Segmentation &amp; Behavioral Analytics</h3>
+        <ul>
+          <li>Profiled <b>100K+ transactions</b> across 70+ stores into 4 behavior segments with RFM and K-Means, validated by elbow and silhouette scoring.</li>
+          <li>Shipped a Streamlit app so mall ownership could explore each segment and act on it, lifting campaign results <b>18%</b>.</li>
+        </ul>
+        <div class="stack">Python &middot; Pandas &middot; SQL &middot; RFM &middot; K-Means &middot; Streamlit</div>
+      </article>
+
+      <article class="proj" data-cat="risk">
+        <span class="tag">Access controls &middot; ASU &middot; Nov 2024</span>
+        <h3>IT Asset Management System Design</h3>
+        <ul>
+          <li>Gathered functional requirements and mapped 2 process flows and 2 UI wireframes for serialized asset tracking and stockroom management.</li>
+          <li>Designed security controls (2FA, RBAC, encryption, audit trails), an Azure network topology, and an ERD so every asset movement traces to a user and timestamp.</li>
+        </ul>
+        <div class="stack">Requirements &middot; RBAC &middot; 2FA &middot; ERD &middot; Azure</div>
+      </article>
+
+      <article class="proj" data-cat="risk analytics">
+        <span class="tag">Alerting &amp; audit &middot; Healthcare data</span>
+        <h3>Remote Patient Monitoring Database</h3>
+        <ul>
+          <li>Designed a normalized relational database for chronic disease monitoring covering patients, vitals, sensor devices, alerts, and medication schedules.</li>
+          <li>Built stored procedures, triggers, and audit logs that fire real-time alerts when vitals cross thresholds, extended beyond coursework on PostgreSQL and AWS RDS.</li>
+        </ul>
+        <div class="stack">PostgreSQL &middot; AWS RDS &middot; SQL &middot; Triggers &middot; Audit logs</div>
+      </article>
+
+      <article class="proj" data-cat="cloud risk">
+        <span class="tag">Risk prediction &middot; AWS &middot; ML</span>
+        <h3>Health Monitoring &amp; Heart Attack Risk Prediction</h3>
+        <ul>
+          <li>Built an end-to-end AWS pipeline predicting heart attack risk from historical patient data combined with simulated wearable vitals.</li>
+          <li>Automated ingestion, ML inference, and real-time alerts for patients crossing risk thresholds using EMR/Spark, SageMaker, Lambda, SNS, and Athena.</li>
+        </ul>
+        <div class="stack">AWS EMR &middot; Spark &middot; SageMaker &middot; Lambda &middot; SNS &middot; Athena</div>
+      </article>
+
+      <article class="proj" data-cat="cloud">
+        <span class="tag">Content analytics &middot; ASU IFT 512 &middot; Nov 2025</span>
+        <h3>Netflix Viewing Trends &amp; Ratings Prediction</h3>
+        <ul>
+          <li>Ingested the Netflix catalog into S3 and engineered engagement features such as watch ratio, genre, and duration.</li>
+          <li>Trained XGBoost classification and regression models in SageMaker and deployed a real-time inference endpoint.</li>
+        </ul>
+        <div class="stack">Python &middot; AWS S3 &middot; SageMaker &middot; XGBoost</div>
+      </article>
+
+      <article class="proj" data-cat="analytics cloud">
+        <span class="tag">ETL &middot; Data quality &middot; BI</span>
+        <h3>Sales Analytics Data Pipeline Optimization</h3>
+        <ul>
+          <li>Consolidated multi-source sales data into Redshift through Python ETL with schema validation and checks for nulls and duplicates.</li>
+          <li>Designed a star schema for reporting in Tableau, cutting dashboard latency <b>60%</b>.</li>
+        </ul>
+        <div class="stack">Python &middot; AWS S3 &middot; Redshift &middot; Tableau</div>
+      </article>
+
+      <article class="proj" data-cat="analytics">
+        <span class="tag">Dashboard design &middot; ASU IFT 533 &middot; Jan - May 2025</span>
+        <h3>Cricket Performance Analytics Dashboard</h3>
+        <ul>
+          <li>Defined batting, bowling, and fielding KPIs across <b>1,000+ player-season records</b> and wrote a dashboard spec with acceptance criteria before build.</li>
+          <li>Built a 10-panel interactive Tableau dashboard with drill-through filters for coaches, analysts, and fans.</li>
+        </ul>
+        <div class="stack">Tableau &middot; Python &middot; SQL &middot; EDA</div>
+      </article>
+
+      <article class="proj" data-cat="cloud risk">
+        <span class="tag">Cloud security &middot; AWS Capstone</span>
+        <h3>Scalable, Secure Cloud Architecture</h3>
+        <ul>
+          <li>Redesigned an insecure single-instance PHP/MySQL site into a highly available architecture with a load balancer across two availability zones, Auto Scaling EC2, and Multi-AZ RDS.</li>
+          <li>Moved database credentials into AWS Secrets Manager and placed resources inside a VPC.</li>
+        </ul>
+        <div class="stack">AWS ALB &middot; EC2 &middot; RDS Multi-AZ &middot; Secrets Manager &middot; VPC</div>
+      </article>
+
+      <article class="proj" data-cat="cloud">
+        <span class="tag">NoSQL &middot; Cloud engineering</span>
+        <h3>Student Records CRUD on DynamoDB</h3>
+        <ul>
+          <li>Built a full CRUD application on DynamoDB, S3, and Cloud9 to insert, update, query, delete, and export student records to S3 as JSON.</li>
+          <li>Added grade-based filtering and demographic queries, documented in a README.</li>
+        </ul>
+        <div class="stack">DynamoDB &middot; AWS S3 &middot; Python &middot; Cloud9</div>
+      </article>
+
+      <article class="proj" data-cat="web risk">
+        <span class="tag">Role-based access &middot; Institutional web</span>
+        <h3>Student Achievements &amp; Placements Portal</h3>
+        <ul>
+          <li>Built a NAAC Criteria 5-aligned web portal with role-based access so faculty could enter and manage records.</li>
+          <li>Structured placement and achievement records in MySQL workflows for accurate reporting.</li>
+        </ul>
+        <div class="stack">PHP &middot; MySQL &middot; HTML &middot; CSS &middot; JS</div>
+      </article>
+
+      <article class="proj" data-cat="web">
+        <span class="tag">Full-stack web app</span>
+        <h3>FoodHolic: Food &amp; Grocery Ordering</h3>
+        <ul>
+          <li>Built an online food ordering system with personalized recipe recommendations.</li>
+          <li>Added ingredient management and flexible ordering schedules on a PHP and MySQL backend.</li>
+        </ul>
+        <div class="stack">PHP &middot; MySQL &middot; HTML &middot; CSS &middot; XAMPP</div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head">
+      <div class="sec-no">04 / Experience</div>
+      <div>
+        <h2>Where I've done the work</h2>
+        <p class="sec-intro">Operations, security monitoring, analytics, and requirements work, all pointing at the same skill: knowing what normal looks like so the exceptions stand out.</p>
+      </div>
+    </div>
+
+    <div class="xp">
+    <div class="entry">
+      <div class="meta"><span class="date">Jul 2026 - Present</span><br>Remote</div>
+      <div>
+        <h3>Business Analyst</h3>
+        <p class="org">Get Hire Technologies Inc</p>
+        <p class="ctx">Requirements and UAT for a Google sign-in rollout, with the risky paths specified before any code was written.</p>
+        <ul>
+          <li>Defined <b>8 authentication requirements</b> with acceptance criteria for Google OAuth, covering failed and suspicious sign-in paths to reduce account takeover risk.</li>
+          <li>Closed <b>4 open login-flow decisions</b> with Product and Engineering in daily standups, weighing security risk against build effort.</li>
+          <li>Mapped the sign-in workflow in a two-lane user journey diagram and coordinated UAT test cases before release.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta"><span class="date">Aug 2025 - May 2026</span><br>Tempe, AZ</div>
+      <div>
+        <h3>Teaching Assistant &amp; Grader, IT and Data Security</h3>
+        <p class="org">Arizona State University</p>
+        <p class="ctx">Two semesters supporting IT and Data Security coursework.</p>
+        <ul>
+          <li>Graded <b>300+ security and privacy submissions</b> across 2 semesters while protecting confidential student records.</li>
+          <li>Explained FTC and consumer-protection rules in labs, turning regulation into practical compliance and policy enforcement steps.</li>
+          <li>Reviewed Salesforce CRM labs on customer records and analyzed cohort score trends to flag recurring errors.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta"><span class="date">Aug 2024 - Aug 2025</span><br>Mesa, AZ</div>
+      <div>
+        <h3>Operations Associate, Payments &amp; Access Integrity</h3>
+        <p class="org">Aramark Collegiate Hospitality, Citrus Dining</p>
+        <p class="ctx">A high-volume campus dining location where payments, ID swipes, and vendor deliveries all needed to reconcile.</p>
+        <ul>
+          <li>Compared <b>500+ daily payments</b> against baseline patterns and escalated anomalies to management early.</li>
+          <li>Caught <b>invalid student ID use</b>, including graduated students, by cross-checking swipe records against enrollment eligibility data.</li>
+          <li>Reconciled deliveries against purchase orders for <b>40+ vendors</b> and traced recurring mismatches to their root cause.</li>
+          <li>Logged incidents in Jira and tracked each case to resolution, keeping a clear audit trail for leadership.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta"><span class="date">Oct 2023 - Apr 2024</span><br>Mumbai, India</div>
+      <div>
+        <h3>Data Analyst, Identity Verification Systems</h3>
+        <p class="org">Fr. C. Rodrigues Institute of Technology (FCRIT)</p>
+        <p class="ctx">Replacing manual attendance with automated identity verification. Full write-up in Case 03.</p>
+        <ul>
+          <li>Built an MTCNN/TensorFlow facial recognition pipeline handling <b>1,000+ daily check-ins at 95% accuracy</b>.</li>
+          <li>Logged every verification to a SQL audit log with validation checks for real-world conditions, cutting manual effort <b>80%</b>.</li>
+          <li>Co-authored a peer-reviewed IJACEN paper on the system.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta"><span class="date">Jun 2023 - Sep 2023</span><br>Saratoga, CA (remote)</div>
+      <div>
+        <h3>Data Analyst Intern, Customer Analytics</h3>
+        <p class="org">Zeta Holdings</p>
+        <p class="ctx">Customer analytics for marketing and product teams.</p>
+        <ul>
+          <li>Built a SQL data quality framework (joins, CTEs) flagging outliers, duplicates, and nulls across <b>100K+ customer records</b>.</li>
+          <li>Ran EDA, RFM, and cohort analysis on customer behavior and churn patterns, lifting targeted campaign results <b>15%</b>.</li>
+          <li>Built 5+ weekly Power BI and Tableau dashboards with summary-to-detail drill-downs, cutting reporting time <b>75%</b>.</li>
+          <li>Documented business rules, data mappings, and a data dictionary so 3 teams worked from one metrics baseline.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta"><span class="date">May 2023 - Jul 2023</span><br>India</div>
+      <div>
+        <h3>Security Data Analyst Intern, IT Operations</h3>
+        <p class="org">Nuclear Power Corporation of India Limited</p>
+        <p class="ctx">Security monitoring across IT infrastructure. Full write-up in Case 02.</p>
+        <ul>
+          <li>Aggregated event logs from <b>700+ sensors</b> in Graylog and PRTG and set the detection thresholds that triggered threat alerts.</li>
+          <li>Ran EDA on event logs to classify threats into <b>14 anomaly categories</b> mapped to MITRE ATT&amp;CK, each with an escalation SOP.</li>
+          <li>Ran a fit-gap analysis of detection coverage and presented prioritized fixes for monitoring blind spots to leadership.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta"><span class="date">May 2022 - Jul 2022</span><br>Mumbai, India</div>
+      <div>
+        <h3>Software Development Intern, Data Systems</h3>
+        <p class="org">Bhabha Atomic Research Centre (BARC)</p>
+        <p class="ctx">Data systems for a national research centre.</p>
+        <ul>
+          <li>Redesigned a legacy research database to 3NF with indexing for <b>500+ users</b>, using EXPLAIN to speed queries <b>30%</b>.</li>
+          <li>Shipped a multilingual internal website (HTML, CSS, JS, PHP), still in use, documented with SOPs for handoff.</li>
+          <li>Built Excel KPI dashboards on research data so leadership could track system usage at a glance.</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- TOOLKIT -->
+  <section id="toolkit">
+    <div class="sec-head">
+      <div class="sec-no">05 / Toolkit</div>
+      <div><h2>What I work with</h2></div>
+    </div>
+    <dl class="kit">
+      <div class="kit-row"><dt>Fraud &amp; risk</dt><dd>Fraud detection and prevention, account takeover (ATO), identity verification, transaction monitoring, chargeback and dispute analysis</dd></div>
+      <div class="kit-row"><dt>Compliance</dt><dd>KYC, AML, BSA, sanctions screening, FTC, FINRA, policy enforcement, data privacy, access controls, risk assessment</dd></div>
+      <div class="kit-row"><dt>Data &amp; BI</dt><dd>SQL (joins, CTEs, window functions), Python (Pandas, NumPy), R, Excel, Tableau, Power BI (DAX)</dd></div>
+      <div class="kit-row"><dt>Security &amp; monitoring</dt><dd>Graylog, PRTG, MITRE ATT&amp;CK, audit logging, RBAC, 2FA, encryption</dd></div>
+      <div class="kit-row"><dt>Cloud &amp; ML</dt><dd>AWS (S3, Redshift, SageMaker, Lambda, EMR, RDS, DynamoDB), XGBoost, TensorFlow, K-Means</dd></div>
+      <div class="kit-row"><dt>Case management</dt><dd>Salesforce, Jira, anomaly detection, root-cause analysis, trend analysis, incident escalation, SOPs</dd></div>
+    </dl>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-head">
+      <div class="sec-no">06 / Education</div>
+      <div><h2>Education &amp; credentials</h2></div>
+    </div>
+    <div class="edu">
+      <div class="school">
+        <h3>Arizona State University</h3>
+        <p>M.S. in Information Technology &middot; May 2026</p>
+        <p class="gpa">GPA 3.7 / 4.0</p>
+      </div>
+      <div class="school">
+        <h3>University of Mumbai, FCRIT</h3>
+        <p>B.E. in Information Technology &middot; May 2024</p>
+        <p class="gpa">GPA 3.93 / 4.0</p>
+      </div>
+    </div>
+    <ul class="creds">
+      <li><span>Publication</span>Co-author, peer-reviewed paper on facial recognition identity verification, IJACEN, Vol. 12, Issue 4 (April 2024)</li>
+      <li><span>Certification</span>AWS Academy Graduate, Cloud Architecting</li>
+      <li><span>Activity</span>AWS Jam Participant, Amazon x Arizona State University (Nov 2025)</li>
+      <li><span>Award</span>Best Presentation Award and Runner-Up in Project Implementation, inter-collegiate tech fest at FCRIT</li>
+    </ul>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <div class="sec-head">
+      <div class="sec-no">07 / Resume</div>
+      <div><h2>The one-page version</h2></div>
+    </div>
+    <div class="resume-card">
+      <div>
+        <h3>Mrinalini De, Fraud &amp; Risk Analyst</h3>
+        <p class="file">resume.pdf &middot; PDF</p>
+      </div>
+      <div class="actions">
+        <a class="btn solid" href="resume.pdf" target="_blank" rel="noopener">Open resume</a>
+        <a class="btn" href="resume.pdf" download="Mrinalini_De_Resume.pdf">Download</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact" id="contact">
+    <p class="sec-no" style="margin-bottom:14px">08 / Contact</p>
+    <p class="q">Hiring for fraud, risk, or trust &amp; safety? I'd like to hear about it.</p>
+    <div class="mailbox">
+      <button class="mail mail-toggle" type="button" aria-haspopup="true">mrinalinide6@gmail.com</button>
+      <div class="mail-menu" role="menu">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mrinalinide6@gmail.com" target="_blank" rel="noopener">Open in Gmail</a>
+        <a href="https://outlook.office.com/mail/deeplink/compose?to=mrinalinide6@gmail.com" target="_blank" rel="noopener">Open in Outlook</a>
+        <a href="mailto:mrinalinide6@gmail.com">Default mail app</a>
+        <button type="button" class="copy-mail">Copy address</button>
+      </div>
+    </div>
+    <p class="more">
+      <a href="https://www.linkedin.com/in/mrinalini-de-8723b1221/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Mrinalini De</span>
+    <span>Fraud &amp; Risk Analyst</span>
+  </div>
+</footer>
+
+<script>
+  // case file tabs
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
+      document.querySelectorAll('.case-panel').forEach(function(p){p.classList.remove('active')});
+      t.classList.add('active');
+      document.getElementById(t.dataset.case).classList.add('active');
+    });
+  });
+
+  // project filters with counts
+  var cards=[].slice.call(document.querySelectorAll('#projectGrid .proj'));
+  document.querySelectorAll('.chip').forEach(function(c){
+    var f=c.dataset.f;
+    var n=f==='all'?cards.length:cards.filter(function(k){return k.dataset.cat.split(' ').indexOf(f)>-1}).length;
+    c.querySelector('.c').textContent=n;
+    c.addEventListener('click',function(){
+      document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});
+      c.classList.add('active');
+      cards.forEach(function(k){
+        var show=f==='all'||k.dataset.cat.split(' ').indexOf(f)>-1;
+        k.classList.toggle('hide',!show);
+      });
+    });
+  });
+
+
+  // email menu
+  document.querySelectorAll('.mailbox').forEach(function(box){
+    box.querySelector('.mail-toggle').addEventListener('click',function(e){
+      e.stopPropagation();
+      document.querySelectorAll('.mailbox.open').forEach(function(o){if(o!==box)o.classList.remove('open')});
+      box.classList.toggle('open');
+    });
+    var cp=box.querySelector('.copy-mail');
+    cp.addEventListener('click',function(){
+      var addr='mrinalinide6@gmail.com';
+      function done(){cp.textContent='Copied!';setTimeout(function(){cp.textContent='Copy address'},1600)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done,fallback)}else{fallback()}
+      function fallback(){var t=document.createElement('textarea');t.value=addr;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+    });
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('.mailbox'))document.querySelectorAll('.mailbox.open').forEach(function(o){o.classList.remove('open')});
+  });
+
+  // seamless ticker loop
+  var tr=document.getElementById('ticker');
+  if(tr){tr.innerHTML+=tr.innerHTML;}
+</script>
+</body>
+</html>
